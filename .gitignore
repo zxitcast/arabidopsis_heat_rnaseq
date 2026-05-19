@@ -1,0 +1,16 @@
+# 原始数据目录（包含大文件或软链接）
+data/raw_fastq/
+data/references/*.fa
+data/references/*.gtf
+
+# 比对结果（BAM 很大）
+results/alignment/
+*.bam
+*.bam.bai
+*.sam
+
+# 临时文件
+*.log
+nohup.out
+.DS_Store
+.Rproj.user

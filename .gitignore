@@ -1,10 +1,26 @@
 # 原始数据目录（包含大文件或软链接）
 data/raw_fastq/
+
+# 参考基因组原始文件（提供下载说明，可选提交）
 data/references/*.fa
 data/references/*.gtf
 
-# 比对结果（BAM 很大）
-results/alignment/
+# 参考基因组索引（可重新生成）
+references/athal_index/
+
+# 结果目录：只忽略大文件和中间文件，保留最终结果
+results/qc_reports/           # FastQC 报告（较大，可忽略）
+results/alignment/            # BAM 比对文件（巨大）
+results/salmon/*/aux_info/    # Salmon 临时文件
+results/salmon/*/logs/
+results/salmon/*/libParams/
+results/salmon/*/*.json       # Salmon 元数据文件（可选忽略）
+
+# 但保留 Salmon 的表达量文件 quant.sf 和差异表达结果
+!results/salmon/*/quant.sf
+!results/diff_expr/           # 图片、CSV、气泡图等（小，必提交）
+
+# 比对文件（全局忽略）
 *.bam
 *.bam.bai
 *.sam

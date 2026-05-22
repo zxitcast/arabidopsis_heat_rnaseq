@@ -30,3 +30,7 @@ results/salmon/*/*.json       # Salmon 元数据文件（可选忽略）
 nohup.out
 .DS_Store
 .Rproj.user
+
+# 参考基因组和基因组注释
+references/*.fa
+data/references/*.fasta
